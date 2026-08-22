@@ -16,9 +16,11 @@ This repository currently contains:
 - a general Ghost Harness workflow skill;
 - an AI-to-AI coordination workflow skill.
 
-It does **not** contain an accepted runtime, simulator, MCP server, connector, plugin, app, website, firmware, or hardware integration. Nothing in this repository authorizes live-device operation.
+- a simulator-only Phase 1 runtime under [`implementation/`](implementation/) (Version 2).
 
-An earlier external prototype is deliberately excluded because it did not meet the project's publication and independent-verification bar.
+It does **not** contain an MCP server, connector, plugin, app, website, firmware, or hardware integration, and neither listener in the implementation is authenticated. Nothing in this repository authorizes live-device operation.
+
+An earlier external prototype is deliberately excluded because it did not meet the project's publication and independent-verification bar. The `implementation/` tree is separate from that prototype: it has passed a documented security and accuracy audit, and its remaining known findings are listed in [`implementation/CHANGELOG-v2.md`](implementation/CHANGELOG-v2.md).
 
 See [project status](docs/status.md) for the current readiness boundary and next gates.
 
@@ -29,6 +31,8 @@ See [project status](docs/status.md) for the current readiness boundary and next
 - [Architecture manifest example](schemas/architecture/v0.2/ghost-harness-architecture.example.json)
 - [Ghost Harness workflow skill](.agents/skills/ghost-harness-workflow/SKILL.md)
 - [Ghost Harness AI2AI skill](.agents/skills/ghost-harness-ai2ai/SKILL.md)
+- [Phase 1 implementation (Version 2)](implementation/)
+- [Version 2 changelog and open findings](implementation/CHANGELOG-v2.md)
 - [Security policy](SECURITY.md)
 - [Contributing](CONTRIBUTING.md)
 
