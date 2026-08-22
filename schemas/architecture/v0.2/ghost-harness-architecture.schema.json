@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/aetheris-consulting/Ghost-Harnes/main/schemas/architecture/v0.2/ghost-harness-architecture.schema.json",
+  "title": "Ghost Harness Architecture Manifest v0.2",
+  "description": "Proposal-only description of the Ghost Harness architecture. Validation does not establish implementation, deployment, authorization, production readiness, or safety certification.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "metadata",
+    "domains",
+    "components",
+    "communication_planes",
+    "invariants",
+    "build_phases",
+    "open_decisions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2"
+    },
+    "kind": {
+      "const": "GhostHarnessArchitecture"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "domains": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/domain"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "ghost_software"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "trusted_local_control"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "commodity_hardware"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "communication_planes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/communicationPlane"
+      },
+      "allOf": [
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "ai_to_ai"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "model_to_ghost"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "core_to_host"
+              }
+            }
+          }
+        },
+        {
+          "contains": {
+            "type": "object",
+            "required": ["id"],
+            "properties": {
+              "id": {
+                "const": "host_to_reflex"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "invariants": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/invariant"
+      }
+    },
+    "build_phases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/buildPhase"
+      }
+    },
+    "open_decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/openDecision"
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:_[a-z0-9]+)*$"
+    },
+    "reference": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$"
+    },
+    "nonEmptyStringList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "referenceList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "architecture_version",
+        "status",
+        "summary",
+        "governing_rule",
+        "assurance"
+      ],
+      "properties": {
+        "name": {
+          "const": "Ghost Harness"
+        },
+        "architecture_version": {
+          "const": "0.2"
+        },
+        "status": {
+          "const": "proposed"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "governing_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_document": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "supersedes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assurance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "implementation_verified",
+            "deployed",
+            "production_ready",
+            "safety_certified",
+            "physical_actuation_authorized",
+            "disclaimer"
+          ],
+          "properties": {
+            "implementation_verified": {
+              "const": false
+            },
+            "deployed": {
+              "const": false
+            },
+            "production_ready": {
+              "const": false
+            },
+            "safety_certified": {
+              "const": false
+            },
+            "physical_actuation_authorized": {
+              "const": false
+            },
+            "disclaimer": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    },
+    "domain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "purpose",
+        "constraints",
+        "component_refs"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "ghost_software",
+            "trusted_local_control",
+            "commodity_hardware"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "constraints": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "component_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/identifier"
+          }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "domain_id",
+        "responsibility",
+        "authority_boundary",
+        "planned_stage"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domain_id": {
+          "enum": [
+            "ghost_software",
+            "trusted_local_control",
+            "commodity_hardware"
+          ]
+        },
+        "responsibility": {
+          "type": "string",
+          "minLength": 1
+        },
+        "authority_boundary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "planned_stage": {
+          "enum": [
+            "phase_1",
+            "post_phase_1",
+            "optional_later"
+          ]
+        },
+        "failure_assumption": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "communicationPlane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "from_refs",
+        "to_refs",
+        "purpose",
+        "protocols",
+        "trust_rule",
+        "timing_class",
+        "failure_behavior"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "ai_to_ai",
+            "model_to_ghost",
+            "core_to_host",
+            "host_to_reflex"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from_refs": {
+          "$ref": "#/$defs/referenceList"
+        },
+        "to_refs": {
+          "$ref": "#/$defs/referenceList"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocols": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "trust_rule": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timing_class": {
+          "enum": [
+            "coordination",
+            "semantic_tooling",
+            "host_control",
+            "local_reflex"
+          ]
+        },
+        "failure_behavior": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "invariant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "enforcement_layers",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enforcement_layers": {
+          "$ref": "#/$defs/referenceList"
+        },
+        "verification": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "buildPhase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequence",
+        "id",
+        "name",
+        "status",
+        "objective",
+        "deliverables",
+        "exit_criteria"
+      ],
+      "properties": {
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "const": "planned"
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deliverables": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "exit_criteria": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "excludes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "openDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "question",
+        "impact",
+        "required_before",
+        "must_not_assume"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifier"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "$ref": "#/$defs/nonEmptyStringList"
+        },
+        "required_before": {
+          "enum": [
+            "not_yet_assigned",
+            "phase_1_acceptance",
+            "connector_release",
+            "production_release",
+            "physical_integration"
+          ]
+        },
+        "must_not_assume": {
+          "const": true
+        },
+        "candidate_options": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}
+

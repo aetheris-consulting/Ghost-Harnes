@@ -1,0 +1,317 @@
+{
+  "schema_version": "0.2",
+  "kind": "GhostHarnessArchitecture",
+  "metadata": {
+    "name": "Ghost Harness",
+    "architecture_version": "0.2",
+    "status": "proposed",
+    "summary": "Provider-, account-, and hardware-agnostic architecture for exposing governed semantic capabilities through versioned interfaces.",
+    "governing_rule": "AI proposes. Policy authorizes. Ghost coordinates. Local controls enforce declared bounds and fail-safe transitions. Hardware acts.",
+    "source_document": "../../../docs/architecture/ghost-harness-canonical-architecture-v0.2.md",
+    "supersedes": "Working drafts only; no implementation or safety claim",
+    "assurance": {
+      "implementation_verified": false,
+      "deployed": false,
+      "production_ready": false,
+      "safety_certified": false,
+      "physical_actuation_authorized": false,
+      "disclaimer": "This manifest describes a proposed architecture and grants no authority to operate software, devices, or physical hardware."
+    }
+  },
+  "domains": [
+    {
+      "id": "ghost_software",
+      "name": "Ghost software",
+      "purpose": "Coordinate identity, policy, resources, collaboration, and evidence.",
+      "constraints": [
+        "May be delayed, disconnected, restarted, or wrong.",
+        "Must not be the sole mechanism preventing hazardous actuation."
+      ],
+      "component_refs": [
+        "ai2ai_coordinator",
+        "ghost_core",
+        "mcp_server",
+        "host_agent",
+        "device_adapter"
+      ]
+    },
+    {
+      "id": "trusted_local_control",
+      "name": "Trusted local control",
+      "purpose": "Enforce deterministic limits, watchdog behavior, and safe-state transitions locally.",
+      "constraints": [
+        "Must remain independent of AI, cloud, and Core availability.",
+        "Unknown, malformed, rejected, or expired traffic cannot arm or refresh control."
+      ],
+      "component_refs": [
+        "trusted_reflex"
+      ]
+    },
+    {
+      "id": "commodity_hardware",
+      "name": "Commodity hardware",
+      "purpose": "Supply replaceable compute, sensors, actuators, buses, and power.",
+      "constraints": [
+        "Device limits come from measured hardware and risk assessment.",
+        "Model-generated values are never physical defaults."
+      ],
+      "component_refs": [
+        "simulated_resource"
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "ai2ai_coordinator",
+      "name": "AI2AI coordinator",
+      "domain_id": "ghost_software",
+      "responsibility": "Coordinate tasks, leases, fencing, artifacts, review, and handoff.",
+      "authority_boundary": "Cannot authorize resource actions.",
+      "planned_stage": "phase_1"
+    },
+    {
+      "id": "ghost_core",
+      "name": "Ghost Core",
+      "domain_id": "ghost_software",
+      "responsibility": "Own canonical state, policy, grants, envelopes, resources, and audit.",
+      "authority_boundary": "Sole authoritative application service; cannot replace local safety.",
+      "planned_stage": "phase_1",
+      "failure_assumption": "Restart must not resurrect authority, leases, or armed state."
+    },
+    {
+      "id": "mcp_server",
+      "name": "MCP server",
+      "domain_id": "ghost_software",
+      "responsibility": "Expose thin semantic model-to-Ghost tools.",
+      "authority_boundary": "Calls Core and contains no safety policy.",
+      "planned_stage": "post_phase_1"
+    },
+    {
+      "id": "host_agent",
+      "name": "Ghost Host Agent",
+      "domain_id": "ghost_software",
+      "responsibility": "Discover resources, maintain health, and dispatch bounded semantic commands.",
+      "authority_boundary": "Separate process and failure boundary from Core.",
+      "planned_stage": "phase_1"
+    },
+    {
+      "id": "device_adapter",
+      "name": "Device adapter",
+      "domain_id": "ghost_software",
+      "responsibility": "Translate semantic capabilities to device operations and normalized telemetry.",
+      "authority_boundary": "Contains no provider or account semantics.",
+      "planned_stage": "phase_1"
+    },
+    {
+      "id": "trusted_reflex",
+      "name": "Trusted reflex controller",
+      "domain_id": "trusted_local_control",
+      "responsibility": "Enforce local bounds, watchdog deadlines, interlocks, and safe-state transitions.",
+      "authority_boundary": "Independent of AI, cloud, and Core liveness.",
+      "planned_stage": "phase_1"
+    },
+    {
+      "id": "simulated_resource",
+      "name": "Simulated rover and camera",
+      "domain_id": "commodity_hardware",
+      "responsibility": "Exercise capability and failure behavior without physical actuation.",
+      "authority_boundary": "Provides no authority and represents no safety certification.",
+      "planned_stage": "phase_1"
+    }
+  ],
+  "communication_planes": [
+    {
+      "id": "ai_to_ai",
+      "name": "AI-to-AI collaboration",
+      "from_refs": [
+        "external.ai_agent"
+      ],
+      "to_refs": [
+        "ai2ai_coordinator"
+      ],
+      "purpose": "Exchange bounded tasks, messages, artifacts, progress, and reviews.",
+      "protocols": [
+        "A2A v1.0 with a versioned Ghost coordination extension"
+      ],
+      "trust_rule": "Collaboration evidence is untrusted until reviewed and adopted.",
+      "timing_class": "coordination",
+      "failure_behavior": "Fence expired work and preserve late artifacts without merging them."
+    },
+    {
+      "id": "model_to_ghost",
+      "name": "Model-to-Ghost tools",
+      "from_refs": [
+        "external.model_client"
+      ],
+      "to_refs": [
+        "mcp_server"
+      ],
+      "purpose": "Discover resources, observe state, and propose semantic actions.",
+      "protocols": [
+        "MCP"
+      ],
+      "trust_rule": "Tool success is not authorization; Core must issue an explicit decision.",
+      "timing_class": "semantic_tooling",
+      "failure_behavior": "Reject malformed, stale, expired, or unauthorized proposals."
+    },
+    {
+      "id": "core_to_host",
+      "name": "Core-to-Host control",
+      "from_refs": [
+        "ghost_core"
+      ],
+      "to_refs": [
+        "host_agent"
+      ],
+      "purpose": "Carry authenticated, versioned, bounded semantic dispatch.",
+      "protocols": [
+        "Authenticated loopback WebSocket for the simulator"
+      ],
+      "trust_rule": "Authority, envelope, freshness, health, and expiry are rechecked at dispatch.",
+      "timing_class": "host_control",
+      "failure_behavior": "Suspend or degrade the capability and enter declared Host-safe behavior."
+    },
+    {
+      "id": "host_to_reflex",
+      "name": "Host-to-reflex control",
+      "from_refs": [
+        "host_agent"
+      ],
+      "to_refs": [
+        "trusted_reflex"
+      ],
+      "purpose": "Carry the narrowest device-specific local control protocol.",
+      "protocols": [
+        "Separately authenticated device-local protocol"
+      ],
+      "trust_rule": "Uses an independent credential, sequence space, timer, and failure handler.",
+      "timing_class": "local_reflex",
+      "failure_behavior": "Enter the immediate device-specific safe state on invalid or expired control."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "availability_is_not_authority",
+      "statement": "CAN DO is not MAY DO.",
+      "enforcement_layers": [
+        "ghost_core",
+        "host_agent"
+      ],
+      "verification": "Ungranted proposals produce zero Host dispatches."
+    },
+    {
+      "id": "coordination_cannot_authorize",
+      "statement": "AI collaboration leases and presence never confer resource authority.",
+      "enforcement_layers": [
+        "ai2ai_coordinator",
+        "ghost_core"
+      ],
+      "verification": "Presence or work-lease traffic cannot create or renew an action grant."
+    },
+    {
+      "id": "local_safety_is_independent",
+      "statement": "Hazardous-control safety cannot depend solely on Domain 1 availability.",
+      "enforcement_layers": [
+        "trusted_reflex",
+        "physical.safety_chain"
+      ],
+      "verification": "Loss of Core or Host liveness causes the declared local safe state."
+    },
+    {
+      "id": "restart_does_not_resurrect_authority",
+      "statement": "Replay restores evidence and state, but not live grants, leases, or armed state.",
+      "enforcement_layers": [
+        "ghost_core",
+        "event_store"
+      ],
+      "verification": "Restart replay yields the same state hash with no resurrected authority."
+    }
+  ],
+  "build_phases": [
+    {
+      "sequence": 1,
+      "id": "contracts_and_acceptance",
+      "name": "Freeze contracts and acceptance",
+      "status": "planned",
+      "objective": "Define versioned contracts, state machines, threats, and simulator proofs.",
+      "deliverables": [
+        "Versioned boundary contracts",
+        "Threat boundaries",
+        "Simulator acceptance tests"
+      ],
+      "exit_criteria": [
+        "Architecture and failure expectations are independently reviewed"
+      ],
+      "excludes": [
+        "Physical actuation"
+      ]
+    },
+    {
+      "sequence": 2,
+      "id": "headless_simulator",
+      "name": "Build the headless simulator slice",
+      "status": "planned",
+      "objective": "Exercise Core, coordination, Host, resource, and reflex boundaries locally.",
+      "deliverables": [
+        "Headless ghostd",
+        "Two fake provider adapters",
+        "Simulated Host, rover, camera, and reflex controller",
+        "Append-only event ledger and deterministic reducer"
+      ],
+      "exit_criteria": [
+        "Required Phase 1 proofs pass under repeatable tests"
+      ],
+      "excludes": [
+        "Real provider credentials",
+        "Public deployment",
+        "Physical hardware"
+      ]
+    },
+    {
+      "sequence": 3,
+      "id": "independent_acceptance",
+      "name": "Independently review Phase 1",
+      "status": "planned",
+      "objective": "Accept or reject the simulator repository based on evidence.",
+      "deliverables": [
+        "Security and boundary review",
+        "Reproducible test report",
+        "Artifact manifest and hashes"
+      ],
+      "exit_criteria": [
+        "No unresolved acceptance-blocking findings remain"
+      ],
+      "excludes": [
+        "MCP packaging",
+        "C2 write controls",
+        "Physical integration"
+      ]
+    }
+  ],
+  "open_decisions": [
+    {
+      "id": "production_authentication",
+      "question": "Which authentication scheme should protect local and remote production clients?",
+      "impact": [
+        "Client identity",
+        "Session security",
+        "Remote deployment"
+      ],
+      "required_before": "production_release",
+      "must_not_assume": true
+    },
+    {
+      "id": "first_physical_device",
+      "question": "Which physical device is first, and what are its measured limits and safe state?",
+      "impact": [
+        "Device adapter",
+        "Watchdog profile",
+        "Interlock design",
+        "Risk assessment"
+      ],
+      "required_before": "physical_integration",
+      "must_not_assume": true
+    }
+  ]
+}
+

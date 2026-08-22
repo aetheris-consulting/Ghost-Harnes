@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ghost Harness AI2AI"
+  short_description: "Coordinate AI collaborators with bounded leases"
+  default_prompt: "Use $ghost-harness-ai2ai to coordinate this Ghost Harness task across AI collaborators."
+
