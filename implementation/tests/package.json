@@ -1,0 +1,28 @@
+{
+  "name": "@ghost-harness/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@ghost-harness/ai2ai-coordinator": "workspace:*",
+    "@ghost-harness/contracts": "workspace:*",
+    "@ghost-harness/core": "workspace:*",
+    "@ghost-harness/event-store": "workspace:*",
+    "@ghost-harness/host-agent": "workspace:*",
+    "@ghost-harness/host-protocol": "workspace:*",
+    "@ghost-harness/policy": "workspace:*",
+    "@ghost-harness/provider-fake-a": "workspace:*",
+    "@ghost-harness/provider-fake-b": "workspace:*",
+    "@ghost-harness/sim-camera": "workspace:*",
+    "@ghost-harness/sim-rover": "workspace:*",
+    "@ghost-harness/simulator": "workspace:*",
+    "@ghost-harness/testkit": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vitest": "2.1.9"
+  }
+}

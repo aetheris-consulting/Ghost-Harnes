@@ -1,0 +1,36 @@
+{
+  "name": "@ghost-harness/ghostd",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@ghost-harness/ai2ai-coordinator": "workspace:*",
+    "@ghost-harness/contracts": "workspace:*",
+    "@ghost-harness/core": "workspace:*",
+    "@ghost-harness/event-store": "workspace:*",
+    "@ghost-harness/host-protocol": "workspace:*",
+    "@ghost-harness/policy": "workspace:*",
+    "@ghost-harness/provider-fake-a": "workspace:*",
+    "@ghost-harness/provider-fake-b": "workspace:*",
+    "@ghost-harness/testkit": "workspace:*",
+    "express": "4.21.2",
+    "uuid": "9.0.1",
+    "ws": "8.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "4.17.21",
+    "@types/ws": "8.18.1",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "@types/uuid": "9.0.8"
+  }
+}

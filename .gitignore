@@ -49,3 +49,9 @@ Desktop.ini
 *.swp
 *~
 
+
+# Phase 1 implementation build/runtime artifacts
+implementation/node_modules/
+implementation/**/node_modules/
+implementation/*.db
+implementation/*.sqlite
